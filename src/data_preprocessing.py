@@ -27,7 +27,7 @@ def preprocess_data():
     numeric_columns = df.select_dtypes(include=["int64", "float64"]).columns.tolist()
     numeric_columns.remove("Loan_Status")
 
-    categorical_columns = df.select_dtypes(include=["object"]).columns.tolist()
+    categorical_columns = df.select_dtypes(include=["object", "string"]).columns.tolist()
 
     # 5. Fill missing numeric values with each column's median
     numeric_imputer = SimpleImputer(strategy="median")
